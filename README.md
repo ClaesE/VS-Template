@@ -17,7 +17,7 @@ if (Debugger.IsAttached)
 ```
 
 ### `Program.cs` without Top Level Statements
-``` csharp
+```csharp
 using System.Diagnostics;
 
 namespace ConsoleApplication1;
@@ -41,10 +41,16 @@ I teach C# programming and create **a lot** of console applications. I just got 
 
 ## Create the template
 Run these commands in a Powershell window, from the same directory as the `TemplatePack.csproj` is stored.
-```
+```powershell
+<# 
+If you have built and tested several times, you might want to clean up. 
+Otherwise, just skip these three lines:
+#>
 dotnet new uninstall KYH.Course.Templates
 Remove-Item -Recurse -Force bin, obj
 Get-ChildItem "$env:LOCALAPPDATA\Microsoft\VisualStudio" -Recurse -Filter "templateEngineHost" -ErrorAction SilentlyContinue | Remove-Item -Recurse -Force
+
+# Here's where the actual work is done
 dotnet pack -p:PackageVersion=2.0.8
 dotnet new install .\bin\Release\KYH.Course.Templates.2.0.8.nupkg
 ```
@@ -56,3 +62,5 @@ Should you ever need to remove the template from your Visual Studio, just do
 dotnet new uninstall KYH.Course.Templates
 ```
 
+## Language
+Yes, the screen dialogue is in Swedish. So sue me...
