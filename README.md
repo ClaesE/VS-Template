@@ -2,7 +2,8 @@
 A Visual Studio console project template for C# that adds a pause prompt at exit when debugging.
 
 ## Install the template (Students)
-1. Download [KYH.Course.Templates.nupkg](https://github.com).
+
+1. Download [KYH.Course.Templates.nupkg](https://github.com/ClaesE/VS-Template/releases/latest/download/KYH.Course.Templates.nupkg).
 2. Run this in PowerShell or Terminal:
 ```powershell
 dotnet new install "$HOME\Downloads\KYH.Course.Templates.nupkg"
