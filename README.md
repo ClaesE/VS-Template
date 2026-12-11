@@ -1,9 +1,18 @@
 # VS-Template
-A little program to create a Visual Studio template for Console applications with a little pause code at the end.
+A Visual Studio console project template for C# that adds a pause prompt at exit when debugging.
+
+## Install the template (Students)
+1. Download [KYH.Course.Templates.nupkg](https://github.com).
+2. Run this in PowerShell or Terminal:
+```powershell
+dotnet new install "\$HOME\Downloads\KYH.Course.Templates.nupkg"
+```
+*(Add `--force` at the end if updating an older version.)*
+
+3. Restart Visual Studio and choose **Console App (KYH)** when creating a new project.
 
 ## What you get
-You get a new project template in Visual Studio, called **Console App (KYH)**. When you use it, you will get a slightly modified Program.cs, as compared to the standard Microsoft template:
-### `Program.cs` with Top Level Statements
+Your `Program.cs` includes a debug check at the end (both with and without top-level statements):
 ```csharp
 using System.Diagnostics;
 
@@ -16,51 +25,12 @@ if (Debugger.IsAttached)
 }
 ```
 
-### `Program.cs` without Top Level Statements
-```csharp
-using System.Diagnostics;
+## Build from source
+Double-click `ByggMall.bat` to auto-increment `version.txt`, pack, and install locally via `ByggMall.ps1`. Pushing changes to `master` triggers GitHub Actions to publish a new release automatically.
 
-namespace ConsoleApplication1;
-
-internal class Program
-{
-    static void Main(string[] args)
-    {
-        Console.WriteLine("Hello, World!");
-
-        if (Debugger.IsAttached)
-        {
-            Console.Write("\n\nTryck på en tangent för att stänga fönstret...");
-            Console.ReadKey();
-        }
-    }
-}
-```
-## Why would I want this?
-I teach C# programming and create **a lot** of console applications. I just got tired of cutting-and-pasting the same boilerplate code every time. So, I spent an afternoon putting this together. Hopefully it will prove useful to somebody.
-
-## Create the template
-Run these commands in a Powershell window, from the same directory as the `TemplatePack.csproj` is stored.
-```powershell
-<# 
-If you have built and tested several times, you might want to clean up. 
-Otherwise, just skip these three lines:
-#>
-dotnet new uninstall KYH.Course.Templates
-Remove-Item -Recurse -Force bin, obj
-Get-ChildItem "$env:LOCALAPPDATA\Microsoft\VisualStudio" -Recurse -Filter "templateEngineHost" -ErrorAction SilentlyContinue | Remove-Item -Recurse -Force
-
-# Here's where the actual work is done
-dotnet pack -p:PackageVersion=2.0.8
-dotnet new install .\bin\Release\KYH.Course.Templates.2.0.8.nupkg
-```
-Or do it the easy way: double click on `ByggMall.bat`. It will run the `ByggMall.ps1` which does all the work.
+If you decide to update the version number from 2.0.x to say 2.1.0, you need to edit the `version.txt` file manually.
 
 ## Remove the template
-Should you ever need to remove the template from your Visual Studio, just do
 ```powershell
 dotnet new uninstall KYH.Course.Templates
 ```
-
-## Language
-Yes, the screen dialogue is in Swedish. So sue me...
