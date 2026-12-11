@@ -5,7 +5,7 @@ A Visual Studio console project template for C# that adds a pause prompt at exit
 1. Download [KYH.Course.Templates.nupkg](https://github.com).
 2. Run this in PowerShell or Terminal:
 ```powershell
-dotnet new install "\$HOME\Downloads\KYH.Course.Templates.nupkg"
+dotnet new install "$HOME\Downloads\KYH.Course.Templates.nupkg"
 ```
 *(Add `--force` at the end if updating an older version.)*
 
