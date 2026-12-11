@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>$(TargetFrameworkOverride)</TargetFramework>
+    <!--#if (!UseTopLevelStatements)-->
+    <RootNamespace>ConsoleApp1</RootNamespace>
+    <!--#endif-->
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <!--#if (NativeAot)-->
+    <PublishAot>true</PublishAot>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <!--#endif-->
+  </PropertyGroup>
+
+</Project>
