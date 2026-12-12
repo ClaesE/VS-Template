@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <PackageType>Template</PackageType>
-    <PackageVersion>2.0.0</PackageVersion>
+    <PackageVersion>2.0.10</PackageVersion>
     <PackageId>KYH.Course.Templates</PackageId>
     <Title>KYH Console App Template</Title>
     <Authors>Claes Engelin / KYH</Authors>
@@ -18,6 +18,9 @@
 
   <ItemGroup>
     <Content Include="Content\**\*" Exclude="Content\**\bin\**;Content\**\obj\**" />
+    <None Include=".github\workflows\build-template.yml" />
     <Compile Remove="**\*" />
   </ItemGroup>
+
+
 </Project>

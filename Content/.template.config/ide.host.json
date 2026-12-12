@@ -1,0 +1,27 @@
+﻿{
+  "$schema": "http://schemastore.org",
+  "disableHttpsSymbol": "NoHttps",
+  "tags": [
+    {
+      "type": "projectType",
+      "add": [],
+      "remove": [ "Common" ]
+    }
+  ],
+  "symbolInfo": [
+    {
+      "id": "UseProgramMain",
+      "isVisible": true,
+      "persistenceScope": "shared",
+      "persistenceScopeName": "Microsoft"
+    },
+    {
+      "id": "NativeAot",
+      "isVisible": true
+    },
+    {
+      "id": "NoHttps",
+      "isVisible": false
+    }
+  ]
+}
