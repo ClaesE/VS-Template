@@ -18,10 +18,10 @@ jobs:
 
     steps:
       - name: Hämta koden
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Installera .NET 11 SDK
-        uses: actions/setup-dotnet@v4
+        uses: actions/setup-dotnet@v6
         with:
           dotnet-version: '11.0.x'
           dotnet-quality: 'preview'
@@ -41,7 +41,7 @@ jobs:
           Copy-Item "./artifacts/KYH.Course.Templates.$ver.nupkg" "./artifacts/KYH.Course.Templates.nupkg"
 
       - name: Skapa GitHub Release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           tag_name: v${{ steps.get_version.outputs.version }}
           name: KYH Console Template v${{ steps.get_version.outputs.version }}
